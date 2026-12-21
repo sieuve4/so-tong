@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>Sổ Tổng</title>
+<meta name="theme-color" content="#0f172a"/>
+<link rel="manifest" href="./manifest.json"/>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f1f5f9;color:#0f172a;padding-bottom:28px}
+header{background:#0f172a;color:#fff;padding:12px;position:sticky;top:0;z-index:40}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px}
+.bico{width:34px;height:34px;border-radius:8px;background:#059669;display:flex;align-items:center;justify-content:center;font-size:18px}
+.brand h1{margin:0;font-size:15px}
+.brand p{margin:2px 0 0;font-size:11px;color:#94a3b8}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.tabs button{border:0;border-radius:8px;padding:9px;font-size:13px;font-weight:700;background:#1e293b;color:#cbd5e1;cursor:pointer}
+.tabs button.active-thu{background:#059669;color:#fff}
+.tabs button.active-chi{background:#f59e0b;color:#0f172a}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.acts button{border:0;border-radius:7px;padding:8px 2px;font-size:11px;font-weight:700;color:#fff;cursor:pointer}
+.be{background:#2563eb}.bi{background:#334155}.bc{background:#059669}.bp{background:#f8fafc;color:#0f172a!important}
+.wrap{padding:10px;max-width:1060px;margin:auto}
+.card{background:#fff;border-radius:12px;border:1px solid #e2e8f0;overflow:hidden;margin-bottom:12px}
+.ch{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}
+.ch h2{margin:0;font-size:14px}.ch p{margin:2px 0 0;font-size:11px;color:#64748b}
+.bgrp{display:flex;gap:6px}
+.baddTop{background:#059669;color:#fff;border:0;padding:6px 10px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
+.baddChi{background:#d97706;color:#fff;border:0;padding:6px 10px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
+.bclr{background:#fff1f2;color:#be123c;border:1px solid #fecdd3;padding:6px 9px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+th,td{border-bottom:1px solid #e2e8f0;border-right:1px solid #e2e8f0;padding:5px 4px;text-align:center;vertical-align:middle}
+th{font-size:10px;font-weight:800;text-transform:uppercase;color:#fff;padding:7px 5px;white-space:nowrap}
+.t1{background:#0f172a}.t2{background:#059669}.t3{background:#1d4ed8}.t4{background:#b45309}.t5{background:#9f1239}.t6{background:#0f766e}.t7{background:#334155}
+.st{position:sticky;left:0;z-index:10;background:#fff;font-weight:800;min-width:34px;border-right:2px solid #cbd5e1}
+thead .st{z-index:15}
+tr:nth-child(even) td,tr:nth-child(even) .st{background:#f8fafc}
+td input,td select{width:100%;padding:7px 5px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;font-weight:600;background:#fff}
+.cd{min-width:136px}
+.cdesc{min-width:155px}.cdesc input{text-align:left;font-weight:500}
+.cm{min-width:124px}.cm input{text-align:right;padding-right:7px}
+.ccur{min-width:86px}
+.ca{min-width:50px}
+.bdel{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:6px;padding:5px 7px;font-size:11px;font-weight:800;cursor:pointer}
+.mblock{border:1px solid #cbd5e1;border-radius:10px;margin:10px;overflow:hidden;background:#fff}
+.mhead{background:#f8fafc;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cbd5e1;gap:8px}
+.mhead input[type=month]{background:#eff6ff;border:1px solid #93c5fd;color:#1e3a8a;font-weight:800;padding:5px 8px;border-radius:6px;font-size:13px}
+.mlbl{text-align:left;font-weight:700;padding-left:8px;min-width:128px;white-space:nowrap}
+.ck{min-width:84px}.ck input{text-align:center}
+.totrow td{background:#f1f5f9!important;font-weight:800;font-size:13px;padding:8px 6px}
+.tlak{color:#0f766e;text-align:right;padding-right:8px}
+.tvnd{color:#1d4ed8;text-align:right;padding-right:8px}
+.fg{display:grid;grid-template-columns:1fr;gap:8px;padding:12px}
+@media(min-width:600px){.fg.g3{grid-template-columns:repeat(3,1fr)}.fg.g2{grid-template-columns:repeat(2,1fr)}}
+.fc{border-radius:10px;padding:12px;color:#fff}
+.f-lak{background:linear-gradient(135deg,#0f766e,#065f46)}
+.f-vnd{background:linear-gradient(135deg,#1d4ed8,#1e3a8a)}
+.f-usd{background:linear-gradient(135deg,#d97706,#b45309)}
+.ft{font-size:11px;font-weight:700;opacity:.9}.fm{font-size:20px;font-weight:800;margin:4px 0}.fd{font-size:11px;opacity:.9}
+.hide{display:none!important}
+@media print{.tabs,.acts,.bgrp,.bdel{display:none!important}header,.st{position:static}.tw{overflow:visible}body{background:#fff;padding:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="htop">
+    <div class="brand"><div class="bico">📒</div><div><h1>Sổ Tổng</h1><p>Thu bán than & Chi theo tháng • Chạy offline</p></div></div>
+  </div>
+  <div class="tabs">
+    <button id="tTHU" class="active-thu" onclick="sw('thu')">💰 Thu (Bán Than)</button>
+    <button id="tCHI" onclick="sw('chi')">📉 Chi (Theo Tháng)</button>
+  </div>
+  <div class="acts">
+    <button class="be" onclick="exJ()">📤 Xuất JSON</button>
+    <button class="bi" onclick="imp.click()">📥 Nhập JSON</button>
+    <button class="bc" onclick="exC()">📊 Xuất CSV</button>
+    <button class="bp" onclick="print()">🖨️ In bảng</button>
+    <input type="file" id="imp" accept=".json" class="hide" onchange="imJ(event)"/>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- TAB THU (BÁN THAN) -->
+  <section id="sTHU">
+    <div class="card">
+      <div class="ch">
+        <div><h2>Bảng Thu (Bán Than)</h2><p>Ghi các khoản bán than, công than bằng Kíp, VND hoặc USD.</p></div>
+        <div class="bgrp">
+          <button class="baddTop" onclick="addThu()">+ Thêm dòng</button>
+          <button class="bclr" onclick="clrThu()">Xóa trắng</button>
+        </div>
+      </div>
+      <div class="tw"><table>
+        <thead><tr><th class="t1 st">#</th><th class="t1">Ngày</th><th class="t2">Nội dung bán than</th><th class="t3">Số tiền thu</th><th class="t4">Tiền tệ</th><th class="t5">Xóa</th></tr></thead>
+        <tbody id="bTHU"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><h2>📊 Tổng Kết Quỹ (Thu)</h2><p>Tách riêng 3 loại tiền: Kíp (LAK), VND và USD</p></div></div>
+      <div class="fg g3">
+        <div class="fc f-lak"><div class="ft">TỔNG THU KÍP (LAK)</div><div class="fm" id="thuLak">0 LAK</div><div class="fd" id="thuLakC">0 giao dịch</div></div>
+        <div class="fc f-vnd"><div class="ft">TỔNG THU VND</div><div class="fm" id="thuVnd">0 VND</div><div class="fd" id="thuVndC">0 giao dịch</div></div>
+        <div class="fc f-usd"><div class="ft">TỔNG THU USD</div><div class="fm" id="thuUsd">0 USD</div><div class="fd" id="thuUsdC">0 giao dịch</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB CHI (THEO THÁNG) -->
+  <section id="sCHI" class="hide">
+    <div class="card">
+      <div class="ch">
+        <div><h2>Chi Phí Theo Tháng</h2><p>2 cột song song Chi Kíp (LAK) & Chi VND cho từng mục.</p></div>
+        <div class="bgrp">
+          <button class="baddChi" onclick="addMonth()">+ Thêm tháng</button>
+        </div>
+      </div>
+      <div id="bCHI"></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><h2>📊 Tổng Hợp Chi Toàn Bộ</h2><p>Cộng dồn tất cả các tháng đã nhập</p></div></div>
+      <div class="fg g2">
+        <div class="fc f-lak"><div class="ft">TỔNG CHI KÍP (LAK)</div><div class="fm" id="allChiLak">0 LAK</div><div class="fd" id="allKhoi">Tổng củi: 0 m³</div></div>
+        <div class="fc f-vnd"><div class="ft">TỔNG CHI VND</div><div class="fm" id="allChiVnd">0 VND</div><div class="fd" id="allMonths">0 tháng</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const KEY='so_tong_v1',$=id=>document.getElementById(id);
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+const pNum=v=>{let s=String(v||'').replace(/[^\d]/g,'');return s?parseInt(s,10):0};
+const pDec=v=>{let n=parseFloat(String(v||'').trim().replace(',','.').replace(/[^\d.-]/g,''));return isNaN(n)?0:n};
+const fM=n=>Math.round(n||0).toLocaleString('en-US');
+const fD=n=>(Math.round((n||0)*100)/100).toString().replace('.',',');
+const esc=s=>String(s||'').replace(/"/g,'&quot;');
+
+const now=new Date(),defM=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+function mkThu(){return{d:'',desc:'',m:'',cur:'LAK'}}
+function mkMonth(m){
+  return{
+    m:m||defM,
+    mt:{k:'',lak:'',vnd:''},
+    tap:{k:'',lak:'',vnd:''},
+    ct:{lak:'',vnd:''},
+    cong:{lak:'',vnd:''}
+  };
+}
+function defaultData(){
+  let thu=[];for(let i=0;i<6;i++)thu.push(mkThu());
+  return{thu,chi:[mkMonth(defM)]};
+}
+let D=defaultData();
+
+function sw(tp){
+  let isT=tp=='thu';
+  $('sTHU').classList.toggle('hide',!isT);
+  $('sCHI').classList.toggle('hide',isT);
+  $('tTHU').className=isT?'active-thu':'';
+  $('tCHI').className=!isT?'active-chi':'';
+}
+
+function load(){
+  let raw=localStorage.getItem(KEY);
+  if(raw){
+    try{
+      let x=JSON.parse(raw);
+      if(x&&(Array.isArray(x.thu)||Array.isArray(x.chi))){
+        D={
+          thu:Array.isArray(x.thu)&&x.thu.length?x.thu:[mkThu()],
+          chi:Array.isArray(x.chi)&&x.chi.length?x.chi:[mkMonth(defM)]
+        };
+      }
+    }catch(e){}
+  }
+  rThu();rChi();sum();
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(D));sum()}
+
+// ===== TAB THU =====
+function rThu(){
+  let h='';
+  D.thu.forEach((x,i)=>{
+    let a=pNum(x.m);
+    h+=`<tr><td class="st">${i+1}</td><td class="cd"><input type="date" value="${esc(x.d)}" oninput="uThu(${i},'d',this.value)" onchange="uThu(${i},'d',this.value)"/></td><td class="cdesc"><input type="text" placeholder="VD: 2 công than, bán than vụn..." value="${esc(x.desc)}" oninput="uThu(${i},'desc',this.value)"/></td><td class="cm"><input type="text" inputmode="numeric" placeholder="0" value="${a>0?fM(a):''}" oninput="uThuM(${i},this)"/></td><td class="ccur"><select onchange="uThu(${i},'cur',this.value)"><option value="LAK"${x.cur=='LAK'?' selected':''}>Kíp (LAK)</option><option value="VND"${x.cur=='VND'?' selected':''}>VND</option><option value="USD"${x.cur=='USD'?' selected':''}>USD</option></select></td><td class="ca"><button class="bdel" onclick="delThu(${i})">Xóa</button></td></tr>`;
+  });
+  $('bTHU').innerHTML=h;
+}
+function uThu(i,f,v){D.thu[i][f]=v;save()}
+function uThuM(i,el){
+  let raw=el.value.replace(/[^\d]/g,'');
+  let fmt=raw?parseInt(raw,10).toLocaleString('en-US'):'';
+  el.value=fmt;D.thu[i].m=fmt;save();
+}
+function addThu(){D.thu.push(mkThu());rThu();save()}
+function delThu(i){if(D.thu.length<=1)D.thu[0]=mkThu();else D.thu.splice(i,1);rThu();save()}
+function clrThu(){if(!confirm('Xóa trắng toàn bộ bảng Thu (Bán Than)?'))return;D.thu=[];for(let i=0;i<6;i++)D.thu.push(mkThu());rThu();save()}
+
+// ===== TAB CHI =====
+function rowChi(idx,key,label,hasKhoi){
+  let o=D.chi[idx][key]||{k:'',lak:'',vnd:''};
+  let l=pNum(o.lak),v=pNum(o.vnd);
+  let kCell=hasKhoi?`<td class="ck"><input type="text" inputmode="decimal" placeholder="0" value="${esc(o.k)}" oninput="uChi(${idx},'${key}','k',this.value)"/></td>`:`<td>—</td>`;
+  return`<tr><td class="mlbl">${label}</td>${kCell}<td class="cm"><input type="text" inputmode="numeric" placeholder="0" value="${l>0?fM(l):''}" oninput="uChiM(${idx},'${key}','lak',this)"/></td><td class="cm"><input type="text" inputmode="numeric" placeholder="0" value="${v>0?fM(v):''}" oninput="uChiM(${idx},'${key}','vnd',this)"/></td></tr>`;
+}
+function rChi(){
+  let h='';
+  D.chi.forEach((b,i)=>{
+    let tk=pDec(b.mt?.k)+pDec(b.tap?.k);
+    let tl=pNum(b.mt?.lak)+pNum(b.tap?.lak)+pNum(b.ct?.lak)+pNum(b.cong?.lak);
+    let tv=pNum(b.mt?.vnd)+pNum(b.tap?.vnd)+pNum(b.ct?.vnd)+pNum(b.cong?.vnd);
+    h+=`<div class="mblock"><div class="mhead"><input type="month" value="${esc(b.m)}" onchange="uChiMonth(${i},this.value)"/><button class="bdel" onclick="delMonth(${i})">Xóa tháng</button></div><div class="tw"><table><thead><tr><th class="t1">Mục chi</th><th class="t7">Số khối (m³)</th><th class="t6">Chi Kíp (LAK)</th><th class="t3">Chi VND</th></tr></thead><tbody>${rowChi(i,'mt','Củi Mai Tiêu (mt)',true)}${rowChi(i,'tap','Củi Tạp (tap)',true)}${rowChi(i,'ct','Chi tiêu',false)}${rowChi(i,'cong','Chi công / Lương',false)}<tr class="totrow"><td class="mlbl">TỔNG THÁNG</td><td id="mk_${i}">${tk>0?fD(tk)+' m³':'0 m³'}</td><td class="tlak" id="ml_${i}">${fM(tl)}</td><td class="tvnd" id="mv_${i}">${fM(tv)}</td></tr></tbody></table></div></div>`;
+  });
+  $('bCHI').innerHTML=h;
+}
+function uChiMonth(i,v){D.chi[i].m=v;save()}
+function uChi(i,k,f,v){
+  if(!D.chi[i][k])D.chi[i][k]={k:'',lak:'',vnd:''};
+  D.chi[i][k][f]=v;updMonthTot(i);save();
+}
+function uChiM(i,k,f,el){
+  let raw=el.value.replace(/[^\d]/g,'');
+  let fmt=raw?parseInt(raw,10).toLocaleString('en-US'):'';
+  el.value=fmt;
+  if(!D.chi[i][k])D.chi[i][k]={k:'',lak:'',vnd:''};
+  D.chi[i][k][f]=fmt;updMonthTot(i);save();
+}
+function updMonthTot(i){
+  let b=D.chi[i];
+  let tk=pDec(b.mt?.k)+pDec(b.tap?.k);
+  let tl=pNum(b.mt?.lak)+pNum(b.tap?.lak)+pNum(b.ct?.lak)+pNum(b.cong?.lak);
+  let tv=pNum(b.mt?.vnd)+pNum(b.tap?.vnd)+pNum(b.ct?.vnd)+pNum(b.cong?.vnd);
+  if($('mk_'+i))$('mk_'+i).textContent=(tk>0?fD(tk):'0')+' m³';
+  if($('ml_'+i))$('ml_'+i).textContent=fM(tl);
+  if($('mv_'+i))$('mv_'+i).textContent=fM(tv);
+}
+function addMonth(){
+  let m=defM;
+  if(D.chi.length){
+    let [y,mo]=D.chi[0].m.split('-').map(Number);
+    if(y&&mo){mo--;if(mo<1){mo=12;y--}m=`${y}-${String(mo).padStart(2,'0')}`}
+  }
+  D.chi.unshift(mkMonth(m));rChi();save();
+}
+function delMonth(i){
+  if(!confirm('Xóa bảng chi tháng '+(D.chi[i].m||'')+'?'))return;
+  if(D.chi.length<=1)D.chi[0]=mkMonth(defM);else D.chi.splice(i,1);
+  rChi();save();
+}
+
+// ===== TỔNG HỢP =====
+function sum(){
+  let tl=0,tv=0,tu=0,cl=0,cv=0,cu=0;
+  D.thu.forEach(x=>{
+    let a=pNum(x.m);
+    if(a>0){
+      if(x.cur=='VND'){tv+=a;cv++}
+      else if(x.cur=='USD'){tu+=a;cu++}
+      else{tl+=a;cl++}
+    }
+  });
+  $('thuLak').textContent=fM(tl)+' LAK';$('thuLakC').textContent=cl+' giao dịch';
+  $('thuVnd').textContent=fM(tv)+' VND';$('thuVndC').textContent=cv+' giao dịch';
+  $('thuUsd').textContent=fM(tu)+' USD';$('thuUsdC').textContent=cu+' giao dịch';
+
+  let aK=0,aL=0,aV=0;
+  D.chi.forEach(b=>{
+    aK+=pDec(b.mt?.k)+pDec(b.tap?.k);
+    aL+=pNum(b.mt?.lak)+pNum(b.tap?.lak)+pNum(b.ct?.lak)+pNum(b.cong?.lak);
+    aV+=pNum(b.mt?.vnd)+pNum(b.tap?.vnd)+pNum(b.ct?.vnd)+pNum(b.cong?.vnd);
+  });
+  $('allChiLak').textContent=fM(aL)+' LAK';
+  $('allKhoi').textContent='Tổng củi: '+(aK>0?fD(aK):'0')+' m³';
+  $('allChiVnd').textContent=fM(aV)+' VND';
+  $('allMonths').textContent=D.chi.length+' tháng';
+}
+
+function dl(txt,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function exJ(){dl(JSON.stringify(D,null,2),'so_tong.json','application/json')}
+function imJ(e){
+  let f=e.target.files[0];if(!f)return;
+  let rd=new FileReader();
+  rd.onload=ev=>{
+    try{
+      let x=JSON.parse(ev.target.result);
+      if(x&&(Array.isArray(x.thu)||Array.isArray(x.chi))){
+        D={
+          thu:Array.isArray(x.thu)&&x.thu.length?x.thu:[mkThu()],
+          chi:Array.isArray(x.chi)&&x.chi.length?x.chi:[mkMonth(defM)]
+        };
+        save();rThu();rChi();alert('Nhập thành công!');
+      }else alert('File sai định dạng!');
+    }catch(err){alert('Không đọc được file!')}
+  };
+  rd.readAsText(f);e.target.value='';
+}
+function exC(){
+  let L=['SO TONG - THU (BAN THAN)','STT,Ngay,NoiDung,SoTien,TienTe'];
+  D.thu.forEach((x,i)=>{
+    let a=pNum(x.m);
+    if(x.d||a>0||x.desc.trim())L.push(`${i+1},"${x.d}","${(x.desc||'').replace(/"/g,'""')}",${a},${x.cur}`);
+  });
+  L.push('');
+  L.push('SO TONG - CHI THEO THANG','Thang,MucChi,SoKhoi,ChiKipLAK,ChiVND');
+  const map=[['mt','Cui Mai Tiêu (mt)'],['tap','Cui Tap (tap)'],['ct','Chi tieu'],['cong','Chi cong / Luong']];
+  D.chi.forEach(b=>{
+    map.forEach(([k,nm])=>{
+      let o=b[k]||{};
+      L.push(`"${b.m}","${nm}","${o.k||''}",${pNum(o.lak)},${pNum(o.vnd)}`);
+    });
+  });
+  dl('\uFEFF'+L.join('\n'),'so_tong.csv','text/csv;charset=utf-8;');
+}
+load();
+</script>
+</body>
+</html>
