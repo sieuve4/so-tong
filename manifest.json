@@ -1,7 +1,7 @@
 {
   "name": "Sổ Tổng",
   "short_name": "Sổ Tổng",
-  "description": "Sổ tổng hợp thu bán than (Kíp, VND, USD) và chi phí theo tháng (Chi Kíp & Chi VND song song) chạy offline.",
+  "description": "Sổ tổng hợp thu bán than, chi phí theo tháng (Chi Kíp & Chi VND song song), tự động đọc và điền JSON từ cả 4 sổ còn lại.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

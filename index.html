@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-<title>Sổ Tổng</title>
+<title>Sổ Tổng v3</title>
 <meta name="theme-color" content="#0f172a"/>
 <link rel="manifest" href="./manifest.json"/>
 <style>
@@ -15,26 +15,31 @@ header{background:#0f172a;color:#fff;padding:12px;position:sticky;top:0;z-index:
 .bico{width:34px;height:34px;border-radius:8px;background:#059669;display:flex;align-items:center;justify-content:center;font-size:18px}
 .brand h1{margin:0;font-size:15px}
 .brand p{margin:2px 0 0;font-size:11px;color:#94a3b8}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
-.tabs button{border:0;border-radius:8px;padding:9px;font-size:13px;font-weight:700;background:#1e293b;color:#cbd5e1;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:10px}
+.tabs button{border:0;border-radius:8px;padding:9px 4px;font-size:12px;font-weight:700;background:#1e293b;color:#cbd5e1;cursor:pointer;white-space:nowrap}
 .tabs button.active-thu{background:#059669;color:#fff}
 .tabs button.active-chi{background:#f59e0b;color:#0f172a}
+.tabs button.active-doi{background:#7c3aed;color:#fff}
 .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 .acts button{border:0;border-radius:7px;padding:8px 2px;font-size:11px;font-weight:700;color:#fff;cursor:pointer}
 .be{background:#2563eb}.bi{background:#334155}.bc{background:#059669}.bp{background:#f8fafc;color:#0f172a!important}
 .wrap{padding:10px;max-width:1060px;margin:auto}
 .card{background:#fff;border-radius:12px;border:1px solid #e2e8f0;overflow:hidden;margin-bottom:12px}
+.card.dashed{border:2px dashed #c4b5fd;background:#faf5ff}
 .ch{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}
 .ch h2{margin:0;font-size:14px}.ch p{margin:2px 0 0;font-size:11px;color:#64748b}
-.bgrp{display:flex;gap:6px}
+.bgrp{display:flex;gap:6px;flex-wrap:wrap}
 .baddTop{background:#059669;color:#fff;border:0;padding:6px 10px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
 .baddChi{background:#d97706;color:#fff;border:0;padding:6px 10px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
+.baddDoi{background:#7c3aed;color:#fff;border:0;padding:6px 10px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
+.bimpM{background:#0f766e;color:#fff;border:0;padding:5px 9px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer}
 .bclr{background:#fff1f2;color:#be123c;border:1px solid #fecdd3;padding:6px 9px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
+.badge{display:inline-block;background:#ede9fe;color:#6d28d9;font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;margin-left:4px}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
 th,td{border-bottom:1px solid #e2e8f0;border-right:1px solid #e2e8f0;padding:5px 4px;text-align:center;vertical-align:middle}
 th{font-size:10px;font-weight:800;text-transform:uppercase;color:#fff;padding:7px 5px;white-space:nowrap}
-.t1{background:#0f172a}.t2{background:#059669}.t3{background:#1d4ed8}.t4{background:#b45309}.t5{background:#9f1239}.t6{background:#0f766e}.t7{background:#334155}
+.t1{background:#0f172a}.t2{background:#059669}.t3{background:#1d4ed8}.t4{background:#b45309}.t5{background:#9f1239}.t6{background:#0f766e}.t7{background:#334155}.t8{background:#6d28d9}
 .st{position:sticky;left:0;z-index:10;background:#fff;font-weight:800;min-width:34px;border-right:2px solid #cbd5e1}
 thead .st{z-index:15}
 tr:nth-child(even) td,tr:nth-child(even) .st{background:#f8fafc}
@@ -43,10 +48,11 @@ td input,td select{width:100%;padding:7px 5px;border:1px solid #cbd5e1;border-ra
 .cdesc{min-width:155px}.cdesc input{text-align:left;font-weight:500}
 .cm{min-width:124px}.cm input{text-align:right;padding-right:7px}
 .ccur{min-width:86px}
+.cr{min-width:84px;font-weight:800;color:#6d28d9;text-align:center}
 .ca{min-width:50px}
 .bdel{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:6px;padding:5px 7px;font-size:11px;font-weight:800;cursor:pointer}
 .mblock{border:1px solid #cbd5e1;border-radius:10px;margin:10px;overflow:hidden;background:#fff}
-.mhead{background:#f8fafc;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cbd5e1;gap:8px}
+.mhead{background:#f8fafc;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cbd5e1;gap:6px;flex-wrap:wrap}
 .mhead input[type=month]{background:#eff6ff;border:1px solid #93c5fd;color:#1e3a8a;font-weight:800;padding:5px 8px;border-radius:6px;font-size:13px}
 .mlbl{text-align:left;font-weight:700;padding-left:8px;min-width:128px;white-space:nowrap}
 .ck{min-width:84px}.ck input{text-align:center}
@@ -59,31 +65,36 @@ td input,td select{width:100%;padding:7px 5px;border:1px solid #cbd5e1;border-ra
 .f-lak{background:linear-gradient(135deg,#0f766e,#065f46)}
 .f-vnd{background:linear-gradient(135deg,#1d4ed8,#1e3a8a)}
 .f-usd{background:linear-gradient(135deg,#d97706,#b45309)}
+.f-doi{background:linear-gradient(135deg,#7c3aed,#5b21b6)}
 .ft{font-size:11px;font-weight:700;opacity:.9}.fm{font-size:20px;font-weight:800;margin:4px 0}.fd{font-size:11px;opacity:.9}
+.refbox{padding:10px 12px;font-size:12px;color:#4c1d95;line-height:1.5}
+.hint{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:8px 10px;border-radius:8px;font-size:11.5px;margin:10px 10px 0;line-height:1.45}
 .hide{display:none!important}
-@media print{.tabs,.acts,.bgrp,.bdel{display:none!important}header,.st{position:static}.tw{overflow:visible}body{background:#fff;padding:0}}
+@media print{.tabs,.acts,.bgrp,.bdel,.hint{display:none!important}header,.st{position:static}.tw{overflow:visible}body{background:#fff;padding:0}}
 </style>
 </head>
 <body>
 <header>
   <div class="htop">
-    <div class="brand"><div class="bico">📒</div><div><h1>Sổ Tổng</h1><p>Thu bán than & Chi theo tháng • Chạy offline</p></div></div>
+    <div class="brand"><div class="bico">📒</div><div><h1>Sổ Tổng v3</h1><p>Tự đọc & điền JSON từ cả 4 sổ • Chạy offline</p></div></div>
   </div>
   <div class="tabs">
-    <button id="tTHU" class="active-thu" onclick="sw('thu')">💰 Thu (Bán Than)</button>
-    <button id="tCHI" onclick="sw('chi')">📉 Chi (Theo Tháng)</button>
+    <button id="tTHU" class="active-thu" onclick="sw('thu')">💰 Thu</button>
+    <button id="tCHI" onclick="sw('chi')">📉 Chi Tháng</button>
+    <button id="tDOI" onclick="sw('doi')">💱 Đổi Tiền</button>
   </div>
   <div class="acts">
     <button class="be" onclick="exJ()">📤 Xuất JSON</button>
     <button class="bi" onclick="imp.click()">📥 Nhập JSON</button>
     <button class="bc" onclick="exC()">📊 Xuất CSV</button>
     <button class="bp" onclick="print()">🖨️ In bảng</button>
-    <input type="file" id="imp" accept=".json" class="hide" onchange="imJ(event)"/>
+    <input type="file" id="imp" accept=".json" class="hide" onchange="imSmartJson(event)"/>
+    <input type="file" id="impM" accept=".json" class="hide" onchange="imMonthJson(event)"/>
   </div>
 </header>
 
 <div class="wrap">
-  <!-- TAB THU (BÁN THAN) -->
+  <!-- TAB 1: THU (BÁN THAN) -->
   <section id="sTHU">
     <div class="card">
       <div class="ch">
@@ -108,7 +119,7 @@ td input,td select{width:100%;padding:7px 5px;border:1px solid #cbd5e1;border-ra
     </div>
   </section>
 
-  <!-- TAB CHI (THEO THÁNG) -->
+  <!-- TAB 2: CHI (THEO THÁNG) -->
   <section id="sCHI" class="hide">
     <div class="card">
       <div class="ch">
@@ -116,6 +127,9 @@ td input,td select{width:100%;padding:7px 5px;border:1px solid #cbd5e1;border-ra
         <div class="bgrp">
           <button class="baddChi" onclick="addMonth()">+ Thêm tháng</button>
         </div>
+      </div>
+      <div class="hint">
+        💡 <strong>Nhập JSON thông minh:</strong> Bấm nút <strong>📥 Nhập JSON</strong> trên đầu trang (hoặc nút <strong>📥 Nạp JSON</strong> ngay trên từng tháng) và chọn file từ <strong>Sổ Mua Củi</strong>, <strong>Sổ Chi Tiêu</strong>, <strong>Chấm Công &amp; Ra Lò</strong>, hoặc <strong>Sổ Đổi Tiền</strong> — app sẽ tự nhận diện, cộng tổng và điền đúng ô.
       </div>
       <div id="bCHI"></div>
     </div>
@@ -126,57 +140,115 @@ td input,td select{width:100%;padding:7px 5px;border:1px solid #cbd5e1;border-ra
         <div class="fc f-vnd"><div class="ft">TỔNG CHI VND</div><div class="fm" id="allChiVnd">0 VND</div><div class="fd" id="allMonths">0 tháng</div></div>
       </div>
     </div>
+    <div class="card dashed">
+      <div class="refbox">
+        <strong>💱 Tham khảo từ tab Đổi Tiền</strong> <span class="badge">Không cộng vào Chi phí</span><br/>
+        Tỉ giá TB hiện tại: <strong id="refAvg">0</strong> (VND ÷ LAK) — Tổng Chi Kíp tương đương khoảng <strong id="refEq">0 VND</strong>.
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ĐỔI TIỀN VND-LAK (RIÊNG BIỆT) -->
+  <section id="sDOI" class="hide">
+    <div class="card dashed">
+      <div class="ch" style="border-color:#ddd6fe">
+        <div><h2>💱 Lịch Sử Đổi Tiền VND–LAK <span class="badge">Theo dõi riêng</span></h2><p>Không cộng vào chi phí tháng • Tự nhận file JSON từ app Sổ Đổi Tiền.</p></div>
+        <div class="bgrp">
+          <button class="baddDoi" onclick="impDoi.click()">📥 Nạp JSON Đổi Tiền</button>
+          <button class="baddDoi" onclick="addDoi()">+ Thêm dòng</button>
+          <button class="bclr" onclick="clrDoi()">Xóa trắng</button>
+          <input type="file" id="impDoi" accept=".json" class="hide" onchange="imDoiJson(event)"/>
+        </div>
+      </div>
+      <div class="tw"><table>
+        <thead><tr><th class="t8 st">#</th><th class="t8">Ngày</th><th class="t3">Số tiền VND</th><th class="t6">Số tiền LAK nhận</th><th class="t4">Tỉ giá (VND÷LAK)</th><th class="t7">Ghi chú</th><th class="t5">Xóa</th></tr></thead>
+        <tbody id="bDOI"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><h2>📊 Tổng Hợp Đổi Tiền</h2><p>Tách biệt hoàn toàn khỏi doanh thu và chi phí</p></div></div>
+      <div class="fg g3">
+        <div class="fc f-vnd"><div class="ft">TỔNG VND ĐÃ ĐỔI</div><div class="fm" id="doiVnd">0 VND</div><div class="fd" id="doiCnt">0 lượt đổi</div></div>
+        <div class="fc f-lak"><div class="ft">TỔNG LAK NHẬN</div><div class="fm" id="doiLak">0 LAK</div><div class="fd">Dùng để chi tại Lào</div></div>
+        <div class="fc f-doi"><div class="ft">TỈ GIÁ TRUNG BÌNH</div><div class="fm" id="doiAvg">0</div><div class="fd">Tổng VND ÷ Tổng LAK</div></div>
+      </div>
+    </div>
   </section>
 </div>
 
 <script>
-const KEY='so_tong_v1',$=id=>document.getElementById(id);
+const KEY='so_tong_v3',$=id=>document.getElementById(id);
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 const pNum=v=>{let s=String(v||'').replace(/[^\d]/g,'');return s?parseInt(s,10):0};
 const pDec=v=>{let n=parseFloat(String(v||'').trim().replace(',','.').replace(/[^\d.-]/g,''));return isNaN(n)?0:n};
 const fM=n=>Math.round(n||0).toLocaleString('en-US');
-const fD=n=>(Math.round((n||0)*100)/100).toString().replace('.',',');
+const fD=n=>(Math.round((n||0)*1000)/1000).toString();
+const fK=n=>(Math.round((n||0)*100)/100).toString().replace('.',',');
 const esc=s=>String(s||'').replace(/"/g,'&quot;');
+const calcRate=(v,l)=>(v>0&&l>0)?(v/l):0;
 
 const now=new Date(),defM=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
 function mkThu(){return{d:'',desc:'',m:'',cur:'LAK'}}
+function mkDoi(){return{d:'',v:'',l:'',n:''}}
 function mkMonth(m){
-  return{
-    m:m||defM,
-    mt:{k:'',lak:'',vnd:''},
-    tap:{k:'',lak:'',vnd:''},
-    ct:{lak:'',vnd:''},
-    cong:{lak:'',vnd:''}
-  };
+  return{m:m||defM,mt:{k:'',lak:'',vnd:''},tap:{k:'',lak:'',vnd:''},ct:{lak:'',vnd:''},cong:{lak:'',vnd:''}};
 }
 function defaultData(){
   let thu=[];for(let i=0;i<6;i++)thu.push(mkThu());
-  return{thu,chi:[mkMonth(defM)]};
+  let doi=[];for(let i=0;i<5;i++)doi.push(mkDoi());
+  return{thu,chi:[mkMonth(defM)],doi};
 }
 let D=defaultData();
+let targetMonthIdx=-1;
 
 function sw(tp){
-  let isT=tp=='thu';
-  $('sTHU').classList.toggle('hide',!isT);
-  $('sCHI').classList.toggle('hide',isT);
-  $('tTHU').className=isT?'active-thu':'';
-  $('tCHI').className=!isT?'active-chi':'';
+  $('sTHU').classList.toggle('hide',tp!=='thu');
+  $('sCHI').classList.toggle('hide',tp!=='chi');
+  $('sDOI').classList.toggle('hide',tp!=='doi');
+  $('tTHU').className=tp==='thu'?'active-thu':'';
+  $('tCHI').className=tp==='chi'?'active-chi':'';
+  $('tDOI').className=tp==='doi'?'active-doi':'';
+}
+
+function toIsoDate(s){
+  if(!s)return'';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  let m=String(s).match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+  return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:'';
+}
+function normDoi(o){
+  let v=pNum(o.v),l=pNum(o.l);
+  if(!l&&o.r&&v>0){let r=pDec(o.r);if(r>0)l=Math.round(v/r)}
+  return{d:toIsoDate(o.d),v:v>0?fM(v):'',l:l>0?fM(l):'',n:o.n||''};
+}
+
+function ensureMonth(m){
+  if(targetMonthIdx>=0&&D.chi[targetMonthIdx])return targetMonthIdx;
+  if(m){
+    let idx=D.chi.findIndex(b=>b.m===m);
+    if(idx>=0)return idx;
+    D.chi.unshift(mkMonth(m));
+    return 0;
+  }
+  if(!D.chi.length)D.chi.push(mkMonth(defM));
+  return 0;
 }
 
 function load(){
-  let raw=localStorage.getItem(KEY);
+  let raw=localStorage.getItem(KEY)||localStorage.getItem('so_tong_v2')||localStorage.getItem('so_tong_v1');
   if(raw){
     try{
       let x=JSON.parse(raw);
-      if(x&&(Array.isArray(x.thu)||Array.isArray(x.chi))){
+      if(x&&(Array.isArray(x.thu)||Array.isArray(x.chi)||Array.isArray(x.doi))){
         D={
           thu:Array.isArray(x.thu)&&x.thu.length?x.thu:[mkThu()],
-          chi:Array.isArray(x.chi)&&x.chi.length?x.chi:[mkMonth(defM)]
+          chi:Array.isArray(x.chi)&&x.chi.length?x.chi:[mkMonth(defM)],
+          doi:Array.isArray(x.doi)&&x.doi.length?x.doi.map(normDoi):[mkDoi()]
         };
       }
     }catch(e){}
   }
-  rThu();rChi();sum();
+  rThu();rChi();rDoi();sum();
 }
 function save(){localStorage.setItem(KEY,JSON.stringify(D));sum()}
 
@@ -190,11 +262,7 @@ function rThu(){
   $('bTHU').innerHTML=h;
 }
 function uThu(i,f,v){D.thu[i][f]=v;save()}
-function uThuM(i,el){
-  let raw=el.value.replace(/[^\d]/g,'');
-  let fmt=raw?parseInt(raw,10).toLocaleString('en-US'):'';
-  el.value=fmt;D.thu[i].m=fmt;save();
-}
+function uThuM(i,el){let raw=el.value.replace(/[^\d]/g,'');let fmt=raw?parseInt(raw,10).toLocaleString('en-US'):'';el.value=fmt;D.thu[i].m=fmt;save()}
 function addThu(){D.thu.push(mkThu());rThu();save()}
 function delThu(i){if(D.thu.length<=1)D.thu[0]=mkThu();else D.thu.splice(i,1);rThu();save()}
 function clrThu(){if(!confirm('Xóa trắng toàn bộ bảng Thu (Bán Than)?'))return;D.thu=[];for(let i=0;i<6;i++)D.thu.push(mkThu());rThu();save()}
@@ -212,15 +280,14 @@ function rChi(){
     let tk=pDec(b.mt?.k)+pDec(b.tap?.k);
     let tl=pNum(b.mt?.lak)+pNum(b.tap?.lak)+pNum(b.ct?.lak)+pNum(b.cong?.lak);
     let tv=pNum(b.mt?.vnd)+pNum(b.tap?.vnd)+pNum(b.ct?.vnd)+pNum(b.cong?.vnd);
-    h+=`<div class="mblock"><div class="mhead"><input type="month" value="${esc(b.m)}" onchange="uChiMonth(${i},this.value)"/><button class="bdel" onclick="delMonth(${i})">Xóa tháng</button></div><div class="tw"><table><thead><tr><th class="t1">Mục chi</th><th class="t7">Số khối (m³)</th><th class="t6">Chi Kíp (LAK)</th><th class="t3">Chi VND</th></tr></thead><tbody>${rowChi(i,'mt','Củi Mai Tiêu (mt)',true)}${rowChi(i,'tap','Củi Tạp (tap)',true)}${rowChi(i,'ct','Chi tiêu',false)}${rowChi(i,'cong','Chi công / Lương',false)}<tr class="totrow"><td class="mlbl">TỔNG THÁNG</td><td id="mk_${i}">${tk>0?fD(tk)+' m³':'0 m³'}</td><td class="tlak" id="ml_${i}">${fM(tl)}</td><td class="tvnd" id="mv_${i}">${fM(tv)}</td></tr></tbody></table></div></div>`;
+    h+=`<div class="mblock"><div class="mhead"><input type="month" value="${esc(b.m)}" onchange="uChiMonth(${i},this.value)"/><div class="bgrp"><button class="bimpM" onclick="pickMonthJson(${i})">📥 Nạp JSON</button><button class="bdel" onclick="delMonth(${i})">Xóa tháng</button></div></div><div class="tw"><table><thead><tr><th class="t1">Mục chi</th><th class="t7">Số khối (m³)</th><th class="t6">Chi Kíp (LAK)</th><th class="t3">Chi VND</th></tr></thead><tbody>${rowChi(i,'mt','Củi Mai Tiêu (mt)',true)}${rowChi(i,'tap','Củi Tạp (tap)',true)}${rowChi(i,'ct','Chi tiêu',false)}${rowChi(i,'cong','Chi công / Lương',false)}<tr class="totrow"><td class="mlbl">TỔNG THÁNG</td><td id="mk_${i}">${tk>0?fK(tk)+' m³':'0 m³'}</td><td class="tlak" id="ml_${i}">${fM(tl)}</td><td class="tvnd" id="mv_${i}">${fM(tv)}</td></tr></tbody></table></div></div>`;
   });
   $('bCHI').innerHTML=h;
 }
+function pickMonthJson(i){targetMonthIdx=i;$('impM').click()}
+function imMonthJson(e){handleJsonFile(e,true)}
 function uChiMonth(i,v){D.chi[i].m=v;save()}
-function uChi(i,k,f,v){
-  if(!D.chi[i][k])D.chi[i][k]={k:'',lak:'',vnd:''};
-  D.chi[i][k][f]=v;updMonthTot(i);save();
-}
+function uChi(i,k,f,v){if(!D.chi[i][k])D.chi[i][k]={k:'',lak:'',vnd:''};D.chi[i][k][f]=v;updMonthTot(i);save()}
 function uChiM(i,k,f,el){
   let raw=el.value.replace(/[^\d]/g,'');
   let fmt=raw?parseInt(raw,10).toLocaleString('en-US'):'';
@@ -233,7 +300,7 @@ function updMonthTot(i){
   let tk=pDec(b.mt?.k)+pDec(b.tap?.k);
   let tl=pNum(b.mt?.lak)+pNum(b.tap?.lak)+pNum(b.ct?.lak)+pNum(b.cong?.lak);
   let tv=pNum(b.mt?.vnd)+pNum(b.tap?.vnd)+pNum(b.ct?.vnd)+pNum(b.cong?.vnd);
-  if($('mk_'+i))$('mk_'+i).textContent=(tk>0?fD(tk):'0')+' m³';
+  if($('mk_'+i))$('mk_'+i).textContent=(tk>0?fK(tk):'0')+' m³';
   if($('ml_'+i))$('ml_'+i).textContent=fM(tl);
   if($('mv_'+i))$('mv_'+i).textContent=fM(tv);
 }
@@ -251,16 +318,155 @@ function delMonth(i){
   rChi();save();
 }
 
+// ===== TAB ĐỔI TIỀN =====
+function rDoi(){
+  let h='';
+  D.doi.forEach((x,i)=>{
+    let v=pNum(x.v),l=pNum(x.l),r=calcRate(v,l);
+    h+=`<tr><td class="st">${i+1}</td><td class="cd"><input type="date" value="${esc(x.d)}" oninput="uDoi(${i},'d',this.value)" onchange="uDoi(${i},'d',this.value)"/></td><td class="cm"><input type="text" inputmode="numeric" placeholder="0" value="${v>0?fM(v):''}" oninput="uDoiM(${i},'v',this)"/></td><td class="cm"><input type="text" inputmode="numeric" placeholder="0" value="${l>0?fM(l):''}" oninput="uDoiM(${i},'l',this)"/></td><td class="cr" id="dr_${i}">${r>0?fD(r):'—'}</td><td class="cdesc"><input type="text" placeholder="..." value="${esc(x.n)}" oninput="uDoi(${i},'n',this.value)"/></td><td class="ca"><button class="bdel" onclick="delDoi(${i})">Xóa</button></td></tr>`;
+  });
+  $('bDOI').innerHTML=h;
+}
+function uDoi(i,f,v){D.doi[i][f]=v;save()}
+function uDoiM(i,f,el){
+  let raw=el.value.replace(/[^\d]/g,'');
+  let fmt=raw?parseInt(raw,10).toLocaleString('en-US'):'';
+  el.value=fmt;D.doi[i][f]=fmt;
+  let r=calcRate(pNum(D.doi[i].v),pNum(D.doi[i].l));
+  if($('dr_'+i))$('dr_'+i).textContent=r>0?fD(r):'—';
+  save();
+}
+function addDoi(){D.doi.push(mkDoi());rDoi();save()}
+function delDoi(i){if(D.doi.length<=1)D.doi[0]=mkDoi();else D.doi.splice(i,1);rDoi();save()}
+function clrDoi(){if(!confirm('Xóa trắng toàn bộ mục Đổi Tiền?'))return;D.doi=[];for(let i=0;i<5;i++)D.doi.push(mkDoi());rDoi();save()}
+function imDoiJson(e){
+  let f=e.target.files[0];if(!f)return;
+  let rd=new FileReader();
+  rd.onload=ev=>{
+    try{
+      let x=JSON.parse(ev.target.result);
+      let list=Array.isArray(x)?x:(Array.isArray(x.doi)?x.doi:null);
+      if(list&&list.length){D.doi=list.map(normDoi);save();rDoi();alert('Đã nạp '+D.doi.length+' dòng từ Sổ Đổi Tiền!')}
+      else alert('File không đúng định dạng Sổ Đổi Tiền!');
+    }catch(err){alert('Không đọc được file!')}
+  };
+  rd.readAsText(f);e.target.value='';
+}
+
+// ===== BỘ ĐỌC JSON THÔNG MINH CHO CẢ 4 APP =====
+function imSmartJson(e){targetMonthIdx=-1;handleJsonFile(e,false)}
+function handleJsonFile(e,fromMonthBtn){
+  let f=e.target.files[0];if(!f)return;
+  let rd=new FileReader();
+  rd.onload=ev=>{
+    try{
+      let x=JSON.parse(ev.target.result);
+      let msg=parseAndApply(x,f.name||'');
+      if(msg){save();rThu();rChi();rDoi();alert(msg)}
+      else alert('Không nhận diện được định dạng file JSON này!');
+    }catch(err){alert('Không đọc được file JSON!')}
+    targetMonthIdx=-1;
+  };
+  rd.readAsText(f);e.target.value='';
+}
+
+function sumCuiList(arr){
+  let k=0,lak=0,vnd=0;
+  if(!Array.isArray(arr))return{k,lak,vnd};
+  arr.forEach(r=>{
+    let q=pDec(r.q??r.khoi??r.sl??r.k??r.soKhoi??0);
+    let p=pNum(r.p??r.gia??r.price??r.donGia??0);
+    let tot=pNum(r.t??r.total??r.thanhTien??r.m??0);
+    if(!tot&&q>0&&p>0)tot=Math.round(q*p);
+    let cur=String(r.cur??r.c??r.tien??r.currency??'LAK').toUpperCase();
+    k+=q;
+    if(cur.includes('VND')||cur.includes('VIET'))vnd+=tot;
+    else lak+=tot;
+  });
+  return{k,lak,vnd};
+}
+
+function parseAndApply(x,fname){
+  let lowName=fname.toLowerCase();
+
+  // 1) Bản sao lưu Sổ Tổng
+  if(x&&!Array.isArray(x)&&(Array.isArray(x.thu)||Array.isArray(x.chi))){
+    D={
+      thu:Array.isArray(x.thu)&&x.thu.length?x.thu:[mkThu()],
+      chi:Array.isArray(x.chi)&&x.chi.length?x.chi:[mkMonth(defM)],
+      doi:Array.isArray(x.doi)&&x.doi.length?x.doi.map(normDoi):[mkDoi()]
+    };
+    return '✅ Đã khôi phục toàn bộ dữ liệu Sổ Tổng!';
+  }
+
+  // 2) Sổ Chi Tiêu v3 ({lak:[...], vnd:[...]})
+  if(x&&!Array.isArray(x)&&(Array.isArray(x.lak)||Array.isArray(x.vnd))){
+    let tl=0,tv=0;
+    (x.lak||[]).forEach(r=>{tl+=pNum(r.m??r.amount??r.money??0)});
+    (x.vnd||[]).forEach(r=>{tv+=pNum(r.m??r.amount??r.money??0)});
+    let idx=ensureMonth(x.month||null);
+    D.chi[idx].ct={lak:tl>0?fM(tl):'',vnd:tv>0?fM(tv):''};
+    sw('chi');
+    return `✅ Đã nạp Sổ Chi Tiêu vào tháng ${D.chi[idx].m}:\n• Chi Kíp: ${fM(tl)} LAK\n• Chi VND: ${fM(tv)} VND`;
+  }
+
+  // 3) Sổ Mua Củi (có mt / maiTieu / tap)
+  if(x&&!Array.isArray(x)&&(x.mt||x.tap||x.maiTieu||x.cuiTap||lowName.includes('cui'))){
+    let mt=sumCuiList(x.mt||x.maiTieu||x.cuiMaiTieu||[]);
+    let tap=sumCuiList(x.tap||x.cuiTap||[]);
+    let idx=ensureMonth(x.month||x.m||null);
+    D.chi[idx].mt={k:mt.k>0?fK(mt.k):'',lak:mt.lak>0?fM(mt.lak):'',vnd:mt.vnd>0?fM(mt.vnd):''};
+    D.chi[idx].tap={k:tap.k>0?fK(tap.k):'',lak:tap.lak>0?fM(tap.lak):'',vnd:tap.vnd>0?fM(tap.vnd):''};
+    sw('chi');
+    return `✅ Đã nạp Sổ Mua Củi vào tháng ${D.chi[idx].m}:\n• Mai tiêu: ${fK(mt.k)} m³ (${fM(mt.lak)} LAK / ${fM(mt.vnd)} VND)\n• Củi tạp: ${fK(tap.k)} m³ (${fM(tap.lak)} LAK / ${fM(tap.vnd)} VND)`;
+  }
+
+  // 4) Sổ Đổi Tiền (mảng [{d,v,l,n}])
+  if(Array.isArray(x)&&x.length&&(x[0].v!==undefined||x[0].l!==undefined||lowName.includes('doi'))){
+    D.doi=x.map(normDoi);
+    sw('doi');
+    return `✅ Đã nạp ${D.doi.length} dòng vào tab Đổi Tiền (tách riêng, không cộng vào Chi phí).`;
+  }
+
+  // 5) Sổ Chi Tiêu v2 (mảng [{d,desc,m}])
+  if(Array.isArray(x)&&x.length&&(x[0].desc!==undefined&&x[0].m!==undefined)){
+    let tl=0;x.forEach(r=>{tl+=pNum(r.m)});
+    let idx=ensureMonth(null);
+    D.chi[idx].ct.lak=tl>0?fM(tl):'';
+    sw('chi');
+    return `✅ Đã nạp Sổ Chi Tiêu (bản đơn) vào tháng ${D.chi[idx].m}: ${fM(tl)} LAK`;
+  }
+
+  // 6) Chấm Công & Ra Lò (hỗ trợ cả file có totals hoặc duyệt object tìm lương/công)
+  if(x&&!Array.isArray(x)&&(lowName.includes('cham')||lowName.includes('cong')||x.days||x.workers||x.totals||x.kilns||x.data)){
+    let lak=0,vnd=0;
+    if(x.totals){
+      lak=pNum(x.totals.lak??x.totals.tongLak??x.totals.totalLAK??0);
+      vnd=pNum(x.totals.vnd??x.totals.tongVnd??x.totals.totalVND??0);
+    }else if(Array.isArray(x.days)||Array.isArray(x.rows)){
+      let arr=x.days||x.rows;
+      arr.forEach(r=>{
+        lak+=pNum(r.otLak??r.payLak??r.lak??r.luongLak??0);
+        vnd+=pNum(r.otVnd??r.payVnd??r.vnd??r.luongVnd??0);
+      });
+    }
+    let idx=ensureMonth(x.month||null);
+    if(lak>0)D.chi[idx].cong.lak=fM(lak);
+    if(vnd>0)D.chi[idx].cong.vnd=fM(vnd);
+    sw('chi');
+    if(lak>0||vnd>0)return `✅ Đã nạp Chấm Công vào tháng ${D.chi[idx].m}:\n• Chi công LAK: ${fM(lak)}\n• Chi công VND: ${fM(vnd)}`;
+    return `⚠️ Đã nhận diện file Chấm Công nhưng chưa thấy tổng tiền công tự động — bạn kiểm tra và gõ thêm vào dòng "Chi công / Lương" tháng ${D.chi[idx].m} nhé.`;
+  }
+
+  return '';
+}
+
 // ===== TỔNG HỢP =====
 function sum(){
   let tl=0,tv=0,tu=0,cl=0,cv=0,cu=0;
   D.thu.forEach(x=>{
     let a=pNum(x.m);
-    if(a>0){
-      if(x.cur=='VND'){tv+=a;cv++}
-      else if(x.cur=='USD'){tu+=a;cu++}
-      else{tl+=a;cl++}
-    }
+    if(a>0){if(x.cur=='VND'){tv+=a;cv++}else if(x.cur=='USD'){tu+=a;cu++}else{tl+=a;cl++}}
   });
   $('thuLak').textContent=fM(tl)+' LAK';$('thuLakC').textContent=cl+' giao dịch';
   $('thuVnd').textContent=fM(tv)+' VND';$('thuVndC').textContent=cv+' giao dịch';
@@ -273,30 +479,26 @@ function sum(){
     aV+=pNum(b.mt?.vnd)+pNum(b.tap?.vnd)+pNum(b.ct?.vnd)+pNum(b.cong?.vnd);
   });
   $('allChiLak').textContent=fM(aL)+' LAK';
-  $('allKhoi').textContent='Tổng củi: '+(aK>0?fD(aK):'0')+' m³';
+  $('allKhoi').textContent='Tổng củi: '+(aK>0?fK(aK):'0')+' m³';
   $('allChiVnd').textContent=fM(aV)+' VND';
   $('allMonths').textContent=D.chi.length+' tháng';
+
+  let dV=0,dL=0,dC=0;
+  D.doi.forEach(x=>{
+    let v=pNum(x.v),l=pNum(x.l);
+    if(v>0||l>0||x.d){dC++;dV+=v;dL+=l}
+  });
+  let avg=(dL>0&&dV>0)?(dV/dL):0;
+  $('doiVnd').textContent=fM(dV)+' VND';
+  $('doiLak').textContent=fM(dL)+' LAK';
+  $('doiCnt').textContent=dC+' lượt đổi';
+  $('doiAvg').textContent=avg>0?fD(avg):'0';
+  $('refAvg').textContent=avg>0?fD(avg):'0';
+  $('refEq').textContent=(avg>0&&aL>0?fM(aL*avg):'0')+' VND';
 }
 
 function dl(txt,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
-function exJ(){dl(JSON.stringify(D,null,2),'so_tong.json','application/json')}
-function imJ(e){
-  let f=e.target.files[0];if(!f)return;
-  let rd=new FileReader();
-  rd.onload=ev=>{
-    try{
-      let x=JSON.parse(ev.target.result);
-      if(x&&(Array.isArray(x.thu)||Array.isArray(x.chi))){
-        D={
-          thu:Array.isArray(x.thu)&&x.thu.length?x.thu:[mkThu()],
-          chi:Array.isArray(x.chi)&&x.chi.length?x.chi:[mkMonth(defM)]
-        };
-        save();rThu();rChi();alert('Nhập thành công!');
-      }else alert('File sai định dạng!');
-    }catch(err){alert('Không đọc được file!')}
-  };
-  rd.readAsText(f);e.target.value='';
-}
+function exJ(){dl(JSON.stringify(D,null,2),'so_tong_v3.json','application/json')}
 function exC(){
   let L=['SO TONG - THU (BAN THAN)','STT,Ngay,NoiDung,SoTien,TienTe'];
   D.thu.forEach((x,i)=>{
@@ -305,14 +507,15 @@ function exC(){
   });
   L.push('');
   L.push('SO TONG - CHI THEO THANG','Thang,MucChi,SoKhoi,ChiKipLAK,ChiVND');
-  const map=[['mt','Cui Mai Tiêu (mt)'],['tap','Cui Tap (tap)'],['ct','Chi tieu'],['cong','Chi cong / Luong']];
-  D.chi.forEach(b=>{
-    map.forEach(([k,nm])=>{
-      let o=b[k]||{};
-      L.push(`"${b.m}","${nm}","${o.k||''}",${pNum(o.lak)},${pNum(o.vnd)}`);
-    });
+  const map=[['mt','Cui Mai Tieu (mt)'],['tap','Cui Tap (tap)'],['ct','Chi tieu'],['cong','Chi cong / Luong']];
+  D.chi.forEach(b=>{map.forEach(([k,nm])=>{let o=b[k]||{};L.push(`"${b.m}","${nm}","${o.k||''}",${pNum(o.lak)},${pNum(o.vnd)}`)})});
+  L.push('');
+  L.push('SO TONG - DOI TIEN VND-LAK (RIENG BIET)','STT,Ngay,SoTienVND,SoTienLAK,TiGia,GhiChu');
+  D.doi.forEach((x,i)=>{
+    let v=pNum(x.v),l=pNum(x.l),r=calcRate(v,l);
+    if(x.d||v>0||l>0||x.n.trim())L.push(`${i+1},"${x.d}",${v},${l},"${r>0?fD(r):''}","${(x.n||'').replace(/"/g,'""')}"`);
   });
-  dl('\uFEFF'+L.join('\n'),'so_tong.csv','text/csv;charset=utf-8;');
+  dl('\uFEFF'+L.join('\n'),'so_tong_v3.csv','text/csv;charset=utf-8;');
 }
 load();
 </script>
